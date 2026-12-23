@@ -5,3 +5,9 @@
 *.tfvars.json
 *.pem
 .DS_Store
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
