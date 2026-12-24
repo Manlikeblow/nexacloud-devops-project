@@ -1,13 +1,19 @@
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
 *.tfvars.json
-*.pem
-.DS_Store
 *.tfplan
+plan.txt
 crash.log
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Credentials
+*.pem
+
+# macOS
+.DS_Store

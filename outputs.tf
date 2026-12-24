@@ -1,14 +1,19 @@
-output "project_name" {
-  description = "The name of my project"
-  value       = var.project_name
+output "instance_id" {
+  description = "EC2 instance ID"
+  value       = aws_instance.devops_server.id
 }
 
-output "file_name" {
-  description = "The file created by Terraform"
-  value       = local_file.hello.filename
+output "public_ip" {
+  description = "EC2 public IP address"
+  value       = aws_instance.devops_server.public_ip
 }
 
-output "file_content" {
-  description = "The content of the file"
-  value       = local_file.hello.content
+output "public_dns" {
+  description = "EC2 public DNS"
+  value       = aws_instance.devops_server.public_dns
+}
+
+output "ami_id" {
+  description = "Amazon Machine Image ID"
+  value       = data.aws_ami.amazon_linux.id
 }
