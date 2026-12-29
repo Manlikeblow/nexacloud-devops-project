@@ -73,7 +73,7 @@ resource "aws_instance" "devops_server" {
 }
 resource "aws_key_pair" "devops_key" {
   key_name   = "NexaCloud-DevOps-Keypair"
-  public_key = file(pathexpand("~/.ssh/NexaCloud-DevOps-Key.pub"))
+  public_key = var.public_key
 }
 resource "local_file" "hello" {
   filename = "${path.module}/hello.txt"
