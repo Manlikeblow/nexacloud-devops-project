@@ -59,6 +59,8 @@ resource "aws_instance" "devops_server" {
   ami           = data.aws_ami.amazon_linux.id
   instance_type = "t3.micro"
 
+  key_name = aws_key_pair.devops_key.key_name
+
   vpc_security_group_ids = [
     aws_security_group.devops_server_sg.id
   ]
@@ -69,7 +71,24 @@ resource "aws_instance" "devops_server" {
     Project     = "NexaCloud"
   }
 }
+resource "aws_key_pair" "devops_key" {
+  key_name   = "NexaCloud-DevOps-Keypair"
+  public_key = var.public_key
+}
 resource "local_file" "hello" {
   filename = "${path.module}/hello.txt"
   content  = "Welcome to ${var.project_name}"
+}
+resource "aws_ecr_repository" "nexacloud" {
+  name                 = "nexacloud-app"
+  image_tag_mutability = "MUTABLE"
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+
+  tags = {
+    Name    = "NexaCloud-ECR"
+    Project = "NexaCloud"
+  }
 }
